@@ -1,5 +1,7 @@
 #Using Emma with IScala notebooks
 
+![IScala notebook with Emma](https://github.com/fschueler/emma/blob/documentation/docs/img/notebook.png?raw=true)
+
 [IScala notebooks](https://github.com/mattpap/IScala) can be used for a quick and simple demonstration of the Emma API.
 
 This page contains the instructions to set up a Scala kernel and connect a notebook to it.
@@ -57,4 +59,5 @@ We can now use IScala together with our local Emma classes by starting a noteboo
 bin/notebook -c /path/to/emma-language/classes -c /path/to/emma-common/classes
 ```
 
-This should fire up an IScala notebook in your Browser. Now you can import the Emma API and start exploring!
+This should fire up an IScala notebook in your Browser. Now you can import the Emma API and start exploring! 
+The `IScala/examples` folder contains a larger example notebook, demonstrating some of the powerful features.
