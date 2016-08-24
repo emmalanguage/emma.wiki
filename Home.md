@@ -10,3 +10,6 @@ Welcome to the Emma wiki!
 - [Building Emma](https://github.com/stratosphere/emma/wiki/Building-Emma)
 - Emma Internals (Google Slides)
   - [Compiler Infrastructure](http://goo.gl/IPak6Q)
+  - [Source Language](http://goo.gl/6352yI)
+  - [Core Language](http://goo.gl/sYzT7u)
+  - [Tree Manipulation API](http://goo.gl/CGvDvJ)
