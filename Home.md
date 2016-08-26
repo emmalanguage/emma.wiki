@@ -12,4 +12,4 @@ Welcome to the Emma wiki!
   - [Compiler Infrastructure](http://goo.gl/xoDQRV)
   - [Source Language](http://goo.gl/6352yI)
   - [Core Language](http://goo.gl/sYzT7u)
-  - [Tree Manipulation API](http://goo.gl/CGvDvJ)
+  - [Tree Manipulation API](http://goo.gl/MdVLJM)
