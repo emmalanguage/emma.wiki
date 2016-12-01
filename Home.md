@@ -14,6 +14,9 @@ Welcome to the Emma wiki!
   - [Source Language](http://goo.gl/6352yI)
   - [Core Language](http://goo.gl/sYzT7u)
   - [AST Manipulation API](http://goo.gl/MdVLJM)
+- Abstract Syntax Specifications
+  - Emma Source: [Terms](https://drive.google.com/open?id=0B0K7xmm-uyJ9WnhrQ09HS1dfU1E) / [Stats](https://drive.google.com/open?id=0B0K7xmm-uyJ9VjdEVXdPcW9MS2c)
+  - Emma Core: [Terms](https://drive.google.com/open?id=0B0K7xmm-uyJ9bkFzRzJ5dU9KWVE) / [Stats](https://drive.google.com/open?id=0B0K7xmm-uyJ9dmY4LWhRMl9vazg)
 
 ## Emma for Designers
 
