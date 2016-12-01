@@ -14,3 +14,7 @@ Welcome to the Emma wiki!
   - [Source Language](http://goo.gl/6352yI)
   - [Core Language](http://goo.gl/sYzT7u)
   - [AST Manipulation API](http://goo.gl/MdVLJM)
+
+## Emma for Designers
+
+- [Paletton Theme](http://paletton.com/#uid=70c0u0kllll0oHNaSsOvOdSZR6q)
