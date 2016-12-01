@@ -17,4 +17,4 @@ Welcome to the Emma wiki!
 
 ## Emma for Designers
 
-- [Paletton Theme](http://paletton.com/#uid=70c0u0kllll0oHNaSsOvOdSZR6q)
+- [Paletton Theme](http://paletton.com/#uid=75p0I0kllll4qVAd7v5tzb-Mo1O)
