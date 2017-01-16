@@ -1,0 +1,83 @@
+General instructions for Maven deployment [can be found here](http://central.sonatype.org/pages/apache-maven.html).
+
+## Preparation
+
+Gnome users with gnupg2 > 2.1 will have to add the following code snippet to their `.bashrc` in order to avoid re-entering the gpg password multiple times when signing the release artifacts.
+
+```bash
+# entries required by gpg-agent
+# see http://manpages.ubuntu.com/manpages/xenial/man1/gpg-agent.1.html
+# see https://bugzilla.redhat.com/show_bug.cgi?id=1221234
+function gpg-update() {
+    GPG_TTY=$(tty)
+    GPG_PID=$(pidof gpg-agent)
+    GPG_AGENT_INFO=${HOME}/.gnupg/S.gpg-agent:$GPG_PID:1
+    export GPG_TTY
+    export GPG_AGENT_INFO
+}
+
+gpg-update
+```
+
+If you see the following message:
+
+```
+Enter passphrase: can't connect to `/home/alexander/.gnupg/S.gpg-agent': No such file or directory
+```
+
+verify that your `gpg-agent` is running. If not, start with as follows
+
+```bash
+eval $(gpg-agent --daemon)
+```
+
+## Release Workflow
+
+Assuming the following variables
+
+```bash
+export DEV_VER="1.1-SNAPSHOT" # development version
+export REL_VER="1.1.1"        # next release version
+```
+
+**Step 1.** Bump up the project version.
+
+```bash
+mvn clean
+mvn versions:set -DnewVersion=$REL_VER
+find -name pom.xml | xargs sed -i "s|<emma.version>$DEV_VER<\/emma.version>|<emma.version>$REL_VER<\/emma.version>|g"
+git commit -am "Bumping up the project version to v$REL_VER."
+```
+
+**Step 2.** Tag the release.
+
+```bash
+git tag "v$REL_VER"
+```
+
+**Step 3.** Deploy the release to Sonatype.
+
+First, clean and deploy to Sonatype using the `release` profile. 
+
+```bash
+mvn clean deploy -P release
+```
+
+After that, login to the [Sonatype Repository Manager](https://oss.sonatype.org/) and open the [the "Staging Repositories" tab](https://oss.sonatype.org/#stagingRepositories). You should see an `orgemmaframework` staging repository containing the deployed release. Select the repository and click the *release* action from the menu in the top pane.
+
+Check [the official "Deployment Releasing" documentation from Sonatype](http://central.sonatype.org/pages/releasing-the-deployment.html) for a step-by-step description with screenshots.
+
+**Step 4.** Revert the development version.
+
+```bash
+mvn clean
+mvn versions:revert
+find -name pom.xml | xargs sed -i "s|<emma.version>$REL_VER<\/emma.version>|<emma.version>$DEV_VER<\/emma.version>|g"
+git commit -am "Reverting the project version to $DEV_VER."
+```
+
+**Step 5.** Push the new commits online.
+
+```bash
+git push upstream master --tags
+```
