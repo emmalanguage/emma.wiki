@@ -1,10 +1,5 @@
 Welcome to the Emma wiki!
 
-## Emma for Users
-
-- [IScala Notebooks](https://github.com/stratosphere/emma/wiki/Using-Emma:-IScala-Notebooks)
-- [Quickstart Project](https://github.com/stratosphere/emma/wiki/Quickstart-Project)
-
 ## Emma for Developers
 
 - [Building Emma](https://github.com/stratosphere/emma/wiki/Building-Emma)
