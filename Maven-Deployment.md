@@ -46,7 +46,8 @@ export REL_VER="1.1.1"        # next release version
 mvn clean
 mvn versions:set -DnewVersion=$REL_VER
 find -name pom.xml | xargs sed -i "s|<emma.version>$DEV_VER<\/emma.version>|<emma.version>$REL_VER<\/emma.version>|g"
-git commit -am "Bumping up the project version to v$REL_VER."
+sed -i "s|$DEV_VER|$REL_VER|g" docs/_config.yml
+git commit -am "[INFRA] Bumping up the project version to v$REL_VER."
 ```
 
 **Step 2.** Tag the release.
@@ -73,7 +74,8 @@ Check [the official "Deployment Releasing" documentation from Sonatype](http://c
 mvn clean
 mvn versions:revert
 find -name pom.xml | xargs sed -i "s|<emma.version>$REL_VER<\/emma.version>|<emma.version>$DEV_VER<\/emma.version>|g"
-git commit -am "Reverting the project version to $DEV_VER."
+sed -i "s|$REL_VER|$DEV_VER|g" docs/_config.yml
+git commit -am "[INFRA] Reverting the project version to $DEV_VER."
 ```
 
 **Step 5.** Push the new commits online.
