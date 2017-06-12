@@ -46,7 +46,7 @@ export REL_VER="1.1.1"        # next release version
 mvn clean
 mvn versions:set -DnewVersion=$REL_VER
 find -name pom.xml | xargs sed -i "s|<emma.version>$DEV_VER<\/emma.version>|<emma.version>$REL_VER<\/emma.version>|g"
-sed -e 's@^current_version:\([[:space:]]*\)\([^[:space:]]*\)$@current_version:\1'"$REL_VER"'@' docs/_config.yml
+sed -i -e 's@^current_version:\([[:space:]]*\)\([^[:space:]]*\)$@current_version:\1'"$REL_VER"'@' docs/_config.yml
 git commit -am "[INFRA] Bumping up the project version to v$REL_VER."
 ```
 
