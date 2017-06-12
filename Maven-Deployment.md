@@ -64,9 +64,45 @@ First, clean and deploy to Sonatype using the `release` profile.
 mvn clean deploy -P release
 ```
 
-After that, login to the [Sonatype Repository Manager](https://oss.sonatype.org/) and open the [the "Staging Repositories" tab](https://oss.sonatype.org/#stagingRepositories). You should see an `orgemmaframework` staging repository containing the deployed release. Select the repository and click the *release* action from the menu in the top pane.
+At the end of the run, you will see a line looking as follows:
+
+```
+[INFO]  * Closing staging repository with ID "orgemmalanguage-1234".
+```
+
+Other people can test the repository after adding the following code snippet to their `~/.m2/settings.xml`:
+
+```xml
+<profiles>
+  <profile>
+    <id>emma-staging</id>
+    <activation><activeByDefault>true</activeByDefault></activation>
+    <repositories>
+      <repository>
+        <id>emma-staging</id>
+        <url>https://oss.sonatype.org/content/repositories/orgemmalanguage-1234</url>
+        <releases><enabled>true</enabled></releases>
+        <snapshots><enabled>false</enabled></snapshots>
+      </repository>
+    </repositories>
+  </profile>
+</profiles>
+```
+
+Upon inspecting the staged repository, you have either verified that everything is fine and can proceed with releasing it, or you have found a problem and want to drop it. To do this from the command line, execute
+
+```bash
+# to release the staged the repository
+mvn nexus-staging:release -DstagingRepositoryId=orgemmalanguage-1234 
+# to drop the staged repository (e.g., if you found an issue)
+mvn nexus-staging:drop -DstagingRepositoryId=orgemmalanguage-1234 
+```
+
+Alternatively, login to the [Sonatype Repository Manager](https://oss.sonatype.org/) and open the [the "Staging Repositories" tab](https://oss.sonatype.org/#stagingRepositories). You should see an `orgemmaframework` staging repository containing the deployed release. Select the repository and click the *release* action from the menu in the top pane.
 
 Check [the official "Deployment Releasing" documentation from Sonatype](http://central.sonatype.org/pages/releasing-the-deployment.html) for a step-by-step description with screenshots.
+
+Upon releasing the staged repository, you can disable your `emma-staging` profile.
 
 **Step 4.** Revert the development version.
 
