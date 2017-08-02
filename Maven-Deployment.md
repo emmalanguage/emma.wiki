@@ -92,7 +92,7 @@ Other people can test the repository after adding the following code snippet to 
 Upon inspecting the staged repository, you have either verified that everything is fine and can proceed with releasing it, or you have found a problem and want to drop it. To do this from the command line, execute
 
 ```bash
-# to release the staged the repository
+# to release the staged repository (after validating that it works)
 mvn nexus-staging:release -DstagingRepositoryId=orgemmalanguage-1234 
 # to drop the staged repository (e.g., if you found an issue)
 mvn nexus-staging:drop -DstagingRepositoryId=orgemmalanguage-1234 
