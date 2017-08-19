@@ -98,7 +98,7 @@ mvn nexus-staging:release -DstagingRepositoryId=orgemmalanguage-1234
 mvn nexus-staging:drop -DstagingRepositoryId=orgemmalanguage-1234 
 ```
 
-Alternatively, login to the [Sonatype Repository Manager](https://oss.sonatype.org/) and open the [the "Staging Repositories" tab](https://oss.sonatype.org/#stagingRepositories). You should see an `orgemmaframework` staging repository containing the deployed release. Select the repository and click the *release* action from the menu in the top pane.
+Alternatively, login to the [Sonatype Repository Manager](https://oss.sonatype.org/) and open the [the "Staging Repositories" tab](https://oss.sonatype.org/#stagingRepositories). You should see the `orgemmalanguage-1234` staging repository containing the deployed release. Select the repository and click the *release* action from the menu in the top pane.
 
 Check [the official "Deployment Releasing" documentation from Sonatype](http://central.sonatype.org/pages/releasing-the-deployment.html) for a step-by-step description with screenshots.
 
